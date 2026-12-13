@@ -13,10 +13,9 @@
 ### Sınıf Adı:Kullanıcı
 
 **Özellikler:**
--Bu class, kullanıcı bilgilerini ister,alır ve "private String" olarak kaydeder:ad,email,adres.
-
+-Bu class, kullanıcı bilgilerini ister,alır ve "private String" olarak kaydeder:ad,email,adres(not:adres bir "get" metdouna kaydedilir ki böylece her sipariş sonlandığında çekilebilsin.).Ayrıca Herhangi bir sipariş işlemi sonlandığında sonra hatırlayabilmek amaçlı olarak sipariş no' nun saklandığı "Sipariş numaraları" değişkeni de oluşturulur ve bu değişken , sipariş no.ları almak için "get" metodundan yararlanır.
 **Metotlar:**
--YOK.
+-Sipariş numaraları değişkenini gerektiğinde
 
 ### Sınıf Adı:Ürünler
 
@@ -39,14 +38,14 @@
 ### Sınıf Adı:Sipariş ve ödeme
 
 **Özellikler:**
--Bu class, "get" metotlarını kullanarak "sepetteki ürünler","sepet toplam maliyeti" gösterilir. Ayrıca "Her bir üründen kaç tane olduğunu ve her bir ürünün toplam maliyetinin ne olduğunu bilmek ister misiniz?" şeklinde bir soru belirir ve eğer ekrandaki "Evet" butonu tıklanırsa  her bir ürün için "sepetegiren(ürünadı)" ve "(ürünadı)sepetmaliyeti" değişkenleri de yine "get" metoduyla bu class'a taşınır ve gösterilir.Son olarak ,"sepetteki ürünleri içeren siparişinizi onaylıyor musunuz?" yazısı belirir ve eğer Evet butonu tıklanırsa kişinin banka hesap numarası istenip banka ile para akışını gerçekleştirerek alışveriş işlemi sonlanır. .
+-Bu class, "get" metotlarını kullanarak "sepetteki ürünler","sepet toplam maliyeti" gösterilir. Ayrıca "Her bir üründen kaç tane olduğunu ve her bir ürünün toplam maliyetinin ne olduğunu bilmek ister misiniz?" şeklinde bir soru belirir ve eğer ekrandaki "Evet" butonu tıklanırsa  her bir ürün için "sepetegiren(ürünadı)" ve "(ürünadı)sepetmaliyeti" değişkenleri de yine "get" metoduyla bu class'a taşınır ve gösterilir.Sonrasında "sepetteki ürünleri içeren siparişinizi onaylıyor musunuz?" yazısı belirir ve eğer Evet butonu tıklanırsa kişinin banka hesap numarası istenip banka ile para akışını gerçekleştirerek alışveriş işlemi sonlanır. Sonrasında temel gereksinimler yerine getirilir:Siparişe rastgele bir sipariş no verilir ve bu sayede siparişin kişinin geçmişine işlenmesi sağlanır (get metoduyla),bu numara verilirken java "random" sınıfı kullanılır.Ayrıca teslimatta bir başka temel gereksinimdir ki bu da "get" metodu ile kullanıcı adres bilgisinin çağrılması ile çözüme kavuşturulur.
 
 **Metotlar:**
 -Bu class'ta birçok metot kullanılmışıtır ve bu metotlar sürecin neredeyse tamamını her işlemde etkilediği için ayrı bir "metotlar" bölümünden ziyade süreçle entegre bir şekilde "Özellikler" kısmında gösterilmiştir. Ayrıca her ne kadar "özellikler" kısmındaki açıklamayı çok uzatıp karmaşıklaştırmamak adına "this" anahtar sözcüğünün kullanıldığı durumlar belirtilmemiş olsa da "get" metotlarıyla "spesifik olarak " ürünlerdeki özelliklerin çağrıldığı  durumlarda , hangi ürünün özelliklerine işlem uygulanacağının belirlenmesi için tabii ki de "this" kullanılmıştır.
 
 ## 3. Sınıflar Arası İlişkiler
 <!-- Hangi sınıf hangisiyle, nasıl bir ilişki içinde? Neden? -->
-
+Yukarıda görüldüğü üzere toplamda 4 class mevcuttur.Bu 4 class'tan kullanıcı class'ı diğerleriyle en az etkileşime geçen class'tır çünkü herhangi bir alışveriş işleminde kullanıcının ad, email veya adres bilgisi en az ihtiyaç duyulan şeylerdendir.Bu "kullanıcı" class'ı sadece "sipariş ve ödeme" class'ı ile "adres bilgisi transferi " için etkileşime geçmiştir ve bu sayede eve teslim gerçekleştirilmiştir.Sonrasında gelen "ürünler" ve "sepet" class'ları ise tam aksine diğer class'larla en çok etkileşime geçen class'lardır çünkü ürün ve sipariş bilgilerini hem birbirlerine hem diğer class'lara süreç gereği çok kez aktaran ve işleyen class'lardır. Son olarak 4.class olan "sipariş ve ödeme" class'ı da özellikle sepet gösterimi gibi birçok veriyi topluca alan işlemler içermektedir ve bu veri alımlarını da 2 ve 3. class'lardan sağlamıştır.
 
 ## 4. Akış Diyagramı (Ürün seçiminden sipariş oluşturmaya)
 
@@ -55,10 +54,10 @@
 ## 5. Soruların Cevapları
 
 **1. Bir ürün ile sepet arasında nasıl bir ilişki olmalıdır?**
-
+Bir ürün , sepete belli sayılarda eklenip istendiğinde çıkarılabilmeli ve bu işlemler sonucunda sepetteki "ürün adları", "o üründen kaç tane olduğu ve o ürünün toplam maliyeti" , "toplam maliyet" gibi değişkenleri etkileyebilmelidir.
 
 **2. Sepet neden doğrudan kullanıcı sınıfının içerisinde tutulmak zorunda değildir?**
-
+Çünkü Kullanıcı sınıfının başlıca amacı , sepeti oluşturmak veya kullanıcı bilgilerini aynı class içinde sepete iletmekten ziyade Kullanıcının temel bilgilerini muhafaza etmek ve sipariş numaralarını kaydetmektir. Yani aslında sepet ve kullanıcı bilgileri arasında çok derin ve etkileşimli bir bağlantı yoktur.  
 
 **3. Sipariş oluşturulduğunda hangi bilgiler saklanmalıdır?**
 
