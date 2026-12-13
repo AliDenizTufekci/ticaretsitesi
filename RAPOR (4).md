@@ -21,12 +21,20 @@
 ### Sınıf Adı:Ürünler
 
 **Özellikler:**
--Bu class, e-ticaret sitesindeki her bir ürünü ve özelliklerini(ürün adı,ürün açıklaması,ürün fiyatı,stok sayısı ve ürünün kategorisi) kategoriler halinde kayıtlı tutar.Bu sayede "sepet ve ürünler" class'ındaki filtre kullanılınca yalnızca istenilen kategorilerdeki ürünlerin gösterilmesi sağlanabilir.
+-Bu class, e-ticaret sitesindeki her bir ürünü ve özelliklerini(ürün adı,ürün açıklaması,ürün fiyatı,stok sayısı ve "ürünün kategori")  kayıtlı tutar.Bu sayede "sepet ve ürünler" class'ındaki filtre kullanılınca yalnızca istenilen kategorilerdeki ürünlerin gösterilmesi sağlanabilir.
 
 **Metotlar:**
 -1)"Get" metotları:İlerleyen class'larda ürünün ad,açıklama,fiyat,stok sayısı ve kategori özelliklerinin gerek kontrol ve uygunluk tespiti gerek kullanıcıya gösterme ve işlem yapma amaçlı bulunmasını sağlar.Böylece "private" olarak kaydedilmiş tüm bu özellikler bulundukları class'ın sınırlarından kurtulur ve diğer class'larda işlem görebilir.
  2)"this" anahtarı:Bu anahtar sayesinde class'ın içinde daha önceden tek tek ürünler için özelleştirilmeden, bir başka deyişle sadece "özellik şablonları" olarak bırakılmış bu 5 özelliğin tek tek her ürün için özelleştirilmesini ve en önemlisi, bu işlemin seri yapılmasını sağlar.
- 3)"set" metotları:Her ürünün toplamda 2 tane özellikleri için kullanılacaktır:fiyat ve stok sayısı.Çünkü bu özellikler ilerleyen class'larda değişiklik göstermeye mahkumdurlar ve private oldukları için değiştirilmeleri "set" metodu gerektirmektedir. 
+ 3)"set" metotları:Her ürünün toplamda 2 tane özellikleri için kullanılacaktır:fiyat ve stok sayısı.Çünkü bu özelliklerin ilerleyen class'larda değişiklik gösterme ihtimalleri mevcuttur ve private oldukları için değiştirilmeleri "set" metodu gerektirmektedir. 
+
+ ### Sınıf Adı:Sepet
+
+**Özellikler:**
+-Bu class,öncelikle malum kategorilerden oluşan bir filtre gösterir .Kullanıcı istediği kategorileri seçince "getKategori" metodu kullanılarak tüm ürünlerin kategorileri alınır,kontrol edilir ve sadece uyan ürünlerin diğer 4 özellikleri(ad,fiyat,açıklama,stok sayısı) "System.out.println(get metotları)" ile gösterilir.Ayrıca her ürünün altında "ekle" butonu mevcuttur ve bu butona basılması halinde "kaç tane" sorusu ekranda belirir ve girilen sayı kadar o ürün tipi sepete eklenir.Daha doğru bir ifade ile,"sepetegiren(ürünadı)" adlı değişken girilen sayı kadar ve "(ürünadı)sepetmaliyeti" adlı değişken de girilen sayı x ürün fiyatı kadar artar.Bu işlemler de yine değişkenlerin private olması sebebiyle "set" metodu kullanılarak yapılır.Ancak eğer "kaç tane" sorusuna karşılık girilen sayı o ürünün stok sayısından büyükse uyarı verir ve "System.out.println(get metodu)"komutu ile stok sayısı gösterilerek durumun müşteri açısından netlik kazanması sağlanır.
+
+**Metotlar:**
+-Bu class'ta birçok metot kullanılmışıtır ve bu metotlar sürecin neredeyse tamamını her işlemde etkilediği için ayrı bir "metotlar" bölümünden ziyade süreçle entegre bir şekilde "Özellikler" kısmında gösterilmiştir. Ayrıca her ne kadar "özellikler" kısmındaki açıklamayı çok uzatıp karmaşıklaştırmamak adına "this" anahtar sözcüğünün kullanıldığı durumlar belirtilmemiş olsa da "get" ve "set" metotlarıyla "spesifik olarak " ürünlerdeki özelliklerin çağrıldığı veya değiştirildiği durumlarda , hangi ürünün özelliklerine işlem uygulanacağının belirlenmesi için tabii ki de "this" kullanılmıştır. 
 
 ## 3. Sınıflar Arası İlişkiler
 <!-- Hangi sınıf hangisiyle, nasıl bir ilişki içinde? Neden? -->
