@@ -73,5 +73,5 @@ Aslında bence sipariş ve ödemeyi tek bir class olarak hazırlamak, aralarınd
 Eğer kişinin yaptığı sipariş ve ödeme işlemi tamamen bitmiş , teslimat yola çıkmış ve sipariş numarası belirlenmiş ise tabii ki de fiyat sabit kalmalıdır. Ancak kişi daha ödemeyi bitirmemiş ve sipariş no belirlenmemişse fiyat değişmelidir.
 
 ## 6. Ek Görev (Opsiyonel): İndirim Kuponu
-<!--Eğer bir indirim kuponu senaryosunu düşünecek olursak, bence herhangi bir sınıf eklemeye gerek yok. Tek yapmak gereken, siparişi bitirme sorusu sorulmadan önce kişinin bir kuponunun bulunup bulunmadığını sorgulamak ve eğer varsa zaten "get" metotları ile class'a getirilmiş olan ürün maliyetlerini , kuponlara uygun olacak oranda değiştirmektir, bunu yaparken de "set" metodu kullanılabilir; Eğer yoksa işleme siparişi bitirme sorusu ve ödeme ile devam etmektir.  -->
+Eğer bir indirim kuponu senaryosunu düşünecek olursak, bence herhangi bir sınıf eklemeye gerek yok. Tek yapmak gereken, siparişi bitirme sorusu sorulmadan önce kişinin bir kuponunun bulunup bulunmadığını sorgulamak ve eğer varsa zaten "get" metotları ile class'a getirilmiş olan ürün maliyetlerini , kuponlara uygun olacak oranda değiştirmektir, bunu yaparken de "set" metodu kullanılabilir; Eğer yoksa işleme siparişi bitirme sorusu ve ödeme ile devam etmektir.  
 
