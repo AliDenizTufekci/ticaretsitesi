@@ -60,17 +60,18 @@ Bir ürün , sepete belli sayılarda eklenip istendiğinde çıkarılabilmeli ve
 Çünkü Kullanıcı sınıfının başlıca amacı , sepeti oluşturmak veya kullanıcı bilgilerini aynı class içinde sepete iletmekten ziyade Kullanıcının temel bilgilerini muhafaza etmek ve sipariş numaralarını kaydetmektir. Yani aslında sepet ve kullanıcı bilgileri arasında çok derin ve etkileşimli bir bağlantı yoktur.  
 
 **3. Sipariş oluşturulduğunda hangi bilgiler saklanmalıdır?**
-
+1)Sipariş dahilindeki ürünler , her bir üründen kaç tane olduğu, her bir ürün çeşidinin toplam maliyeti ve toplam sepet maliyeti.
+2)Sipariş numarası.
 
 **4. Stok kontrolü hangi bileşenin sorumluluğunda olmalıdır?**
-
+Stok kontrolü direkt olarak 2 bileşenin sorumluluğundadır: stok sayısı ve o ürün çeşidinin sepete atılma sayısı
 
 **5. Ödeme işlemleri neden ayrı bir sınıfta tasarlanabilir?**
-
+Aslında bence sipariş ve ödemeyi tek bir class olarak hazırlamak, aralarındaki derin bağ ve ortak noktalar düşünüldüğünde daha mantıklı olabilir. Çünkü bir kişinin neyi ne miktarda sipariş ettiğini görmesi (sipariş) ve bunu noktalandırması (ödeme) süreçleri birbirlerini çok düzgün bütünlerler.
 
 **6. Bir ürünün fiyatı değiştiğinde geçmiş siparişlerin fiyatı etkilenmeli midir?**
-
+Eğer kişinin yaptığı sipariş ve ödeme işlemi tamamen bitmiş , teslimat yola çıkmış ve sipariş numarası belirlenmiş ise tabii ki de fiyat sabit kalmalıdır. Ancak kişi daha ödemeyi bitirmemiş ve sipariş no belirlenmemişse fiyat değişmelidir.
 
 ## 6. Ek Görev (Opsiyonel): İndirim Kuponu
 <!-- Hangi sınıfları değiştirirdiniz / eklerdiniz? Neden? -->
-
+Eğer bir indirim kuponu senaryosunu düşünecek olursak, bence herhangi bir sınıf eklemeye gerek yok. Tek yapmak gereken, siparişi bitirme sorusu sorulmadan önce kişinin bir kuponunun bulunup bulunmadığını sorgulamak ve eğer varsa zaten "get" metotları ile class'a getirilmiş olan ürün maliyetlerini , kuponlara uygun olacak oranda değiştirmektir, bunu yaparken de "set" metodu kullanılabilir; Eğer yoksa işleme siparişi bitirme sorusu ve ödeme ile devam etmektir.
